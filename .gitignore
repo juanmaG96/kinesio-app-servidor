@@ -1,0 +1,22 @@
+# Node modules
+/node_modules
+/.vscode
+
+# Environment variables
+.env
+
+# JWT keys (claves privada y pública)
+Config/Keys/
+*.key
+*.key.pub
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor settings
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

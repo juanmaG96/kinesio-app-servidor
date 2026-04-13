@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoEstado {
+  LIBRE         //cambiar a "libre"
+  ASIGNADO        
+  CANCELADO
+  COMPLETADO
+}
+
+model Kinesiologo {
+  id Int @id @default(autoincrement())
+  dni BigInt @unique
+  nombre String
+  apellido String
+  mail String @unique
+  contraseña String
+  turnos Turno[]
+  uAdmin UAdmin?  //? hace opcional
+}
+
+model UAdmin {
+  id Int @id @default(autoincrement())
+  kinesiologoId Int @unique
+  kinesiologo Kinesiologo @relation(fields: [kinesiologoId], references: [id])
+  esAdmin Boolean
+}
+
+model Paciente {
+  id Int @id @default(autoincrement())
+  dni BigInt @unique
+  nombre String
+  apellido String
+  celular BigInt
+  obraSocial String?
+  turnos Turno[]
+  historialAtencion HistorialAtencion[]
+}
+
+model Turno {
+  id Int @id @default(autoincrement())
+  fecha DateTime
+  horaInicio DateTime
+  horaFin DateTime
+  estado TipoEstado
+  pacienteId Int?
+  paciente Paciente? @relation(fields: [pacienteId], references: [id])
+  kinesiologoId Int?
+  kinesiologo Kinesiologo? @relation(fields: [kinesiologoId], references: [id]) 
+}
+
+model HistorialAtencion {
+  id BigInt @id @default(autoincrement())
+  descripcion String
+  tratamiento String
+  fecha DateTime
+  pacienteId Int
+  paciente Paciente @relation(fields: [pacienteId], references: [id])
+}
